@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><title>DopaPaint</title>
+<style>
+body{font:12px sans-serif;color:#ddd;background:#2d2d2d;margin:16px}label{display:block;margin:12px 0}input,select{box-sizing:border-box;width:100%;margin-top:5px;background:#444;color:white;border:1px solid #666;padding:6px}p{line-height:1.6}button{background:#454545;color:#fff;border:1px solid #777;padding:5px 8px;cursor:pointer}.row{display:flex;gap:4px;align-items:center;margin:7px 0}.layout-entry{border:1px solid #555;padding:8px;margin:8px 0}.layout-entry .row{margin:0 0 6px}.layout-kind{flex:1;min-width:0;margin:0}.row input{margin:0;min-width:0;flex:1}.row button{flex-shrink:0}small{display:block;color:#bbb;line-height:1.6}#validation{color:#ffd27c}button:disabled{opacity:.35;cursor:default}[hidden]{display:none!important}
+</style>
+<label id="exeField">実行ファイル<input id="exe" placeholder="dopapaint.exe"><small>PATHで見つからない場合は、インストール先の実行ファイルを指定してください。</small></label>
+<label>接続先PID（通常は空欄）<input id="pid" inputmode="numeric"></label>
+<section id="colorSwapHelp" hidden>
+<p>最初の押下で描画色を控えに保存します。次からは、現在の描画色と控えを押すたびに入れ替えます。</p>
+<label><input id="colorAutoRefresh" type="checkbox" style="width:auto;margin:0 6px 0 0;vertical-align:middle">色見本を自動更新</label>
+<label id="colorRefreshField">更新間隔（秒、1～300）<input id="colorRefreshSeconds" type="number" min="1" max="300" step="1"></label>
+<small>オフにすると、ボタンを押したときだけ色見本が更新されます。</small>
+</section>
+<section id="brushEraseOptions" hidden>
+<label><input id="keepBrushSize" type="checkbox" style="width:auto;margin:0 6px 0 0;vertical-align:middle">ブラシサイズを維持</label>
+<label><input id="blockEraser" type="checkbox" style="width:auto;margin:0 6px 0 0;vertical-align:middle">消しゴムでは動作を無効</label>
+</section>
+<section id="paintBrushToggleOptions" hidden>
+<label>ブラシ・消しゴム以外のツールから切り替えるとき<select id="otherPaintTool"><option value="selected">最後に選んだ方</option><option value="last">最後に使った方（履歴）</option><option value="brush">ブラシ</option><option value="eraser">消しゴム</option></select></label>
+</section>
+<div id="layoutFields" hidden>
+<label id="singleLayout">保存済みレイアウト名<input id="layout" placeholder="自分用_2D"></label>
+<section id="cycleFields" hidden><p>巡回するレイアウト（上から順に切り替え）</p>
+<button id="reloadLayouts" type="button">候補を更新</button><small id="catalogStatus" role="status"></small><div id="layoutRows"></div><button id="addLayout" type="button">レイアウトを追加</button>
+<p id="validation" role="status"></p><small>「標準レイアウト」は選択、「自作（手入力）」は保存済みの名前を入力し、2つ以上登録してください。現在のレイアウトが一覧にない場合は、先頭を開きます。</small></section>
+<label>切り替え方<select id="restore"><option value="keep">タブの現在の配置を保つ</option><option value="saved">保存時の配置に戻す</option></select></label>
+</div>
+<p id="rouletteHelp" hidden>ドパのルーレットを回します。1回につき10コイン使います。DopaPaintのドパ設定でルーレットをオンにしてください。</p>
+<p id="brushSizeHelp" hidden>ペイントモードのブラシで2Dまたは3Dビューを指します。キーを押している間に左右へ動かしてサイズを調整し、放して確定します。上下に動かしても不透明度は変わりません。</p>
+<p id="brushOpacityHelp" hidden>ペイントモードのブラシで2Dまたは3Dビューを指します。キーを押している間、左右でサイズ、上下で不透明度を調整し、放して確定します。DopaPaintの視点操作で「Ctrl + 右ドラッグでサイズ / 不透明度」をオンにしてください。</p>
+<section id="brushShortcutHelp" hidden>
+<p>DopaPaintの設定 → キーで、2D・3Dの「ペイントのブラシサイズ変更」にキーを割り当ててください。Deckを押すと調整が始まり、放して確定します。割り当てを変えたときはここで更新してください。</p>
+<button id="reloadBrushKeys" type="button">キー割り当てを更新</button>
+<small id="brushKeysStatus" role="status"></small>
+</section>
+<p id="eraseHelp" hidden>現在のレイヤーの描画を透明にします。選択範囲があれば内側だけ、なければレイヤー全体を消去します。</p>
+<section id="selectionToolFields" hidden>
+<label>選択ツールの種類<select id="selectionMode"></select></label>
+<p>同じ種類をもう一度押すと、選択範囲を残してツールを終了します。</p>
+</section>
+<section id="deleteLayerHelp" hidden>
+<p>選択したレイヤーとグループの中身をまとめて削除します。背景が含まれる場合や、削除後にレイヤーが残らない場合は警告を表示します。</p>
+<label><input id="adjustFocus" type="checkbox" checked style="width:auto;margin:0 6px 0 0;vertical-align:middle">削除後に選択位置を調整</label>
+<small>オンは削除前の選択の最上段と同じ位置を選び、そこが末尾を越える場合は最後のレイヤーを選びます。オフはDopaPaint本体の削除後の選択に任せます。</small>
+</section>
+<p id="fillHelp" hidden>現在の描画レイヤーを描画色で塗りつぶします。選択範囲がある場合はその内側を塗り、選択を残します。</p>
+<p id="helpHelp" hidden>DopaPaintのメインウィンドウのパネルやボタンへマウスを置き、実機のこのボタンを押します。関連Skillを絞り込めた場合は、説明依頼文に本文を添えます。コピーしたらChatGPTなどへ貼り付けて送信してください。APIは不要です。対象不明の場合も、その旨を含む文をコピーします。画像・入力中の文章は含めません。</p><p id="tabsHelp" hidden>名前の登録は不要です。DopaPaintで開いているレイアウトタブを右へ順番に切り替え、最後から先頭へ戻ります。アプリでタブを追加・閉じる・並べ替えると、その並びに従います。</p><p id="toggleHelp" hidden>ドパの現在の状態をアイコンに表示します。DopaPaint内で変更した状態も約2秒間隔で読み取ります。接続できない場合は「?」を表示します。</p>
+<p>先にDopaPaintを起動してください。ウィンドウが複数あるときはPIDで接続先を指定します。</p>
+<script src="layout-catalog.js"></script><script src="settings.js"></script></html>
+
+
+

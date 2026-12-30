@@ -1,0 +1,767 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "local.dopamemo.dopapaint",
+  "Name": "DopaPaint",
+  "Category": "DopaPaint",
+  "CategoryIcon": "imgs/category",
+  "Author": "Dopamemo",
+  "Description": "DopaPaintの操作と、生成AIへ貼り付ける説明依頼文を作成します。",
+  "Version": "0.18.8.0",
+  "SDKVersion": 2,
+  "CodePath": "bin/plugin.js",
+  "Icon": "imgs/icon",
+  "Nodejs": {
+    "Version": "24"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "local.dopamemo.dopapaint.help",
+      "Name": "[開発中] ここを説明:cli",
+      "Icon": "imgs/prototype/help-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/prototype/help",
+          "Title": "説明文をコピー",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.help-server",
+      "Name": "[開発中] ここを説明:svr",
+      "Icon": "imgs/prototype/help-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/prototype/help",
+          "Title": "説明文をコピー:svr",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.brush-size-opacity",
+      "Name": "サイズ・不透明度調整:cli",
+      "Icon": "imgs/prototype/brush-size-opacity-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/prototype/brush-size-opacity",
+          "Title": "サイズ・不透明度",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.brush-size-opacity-server",
+      "Name": "サイズ・不透明度調整:svr",
+      "Icon": "imgs/prototype/brush-size-opacity-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/prototype/brush-size-opacity",
+          "Title": "サイズ・不透明度:svr",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.off",
+      "Name": "ドパ OFF:cli",
+      "Icon": "imgs/prototype/dopa-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/prototype/dopa-gray",
+          "Title": "ドパ OFF",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.off-server",
+      "Name": "ドパ OFF:svr",
+      "Icon": "imgs/prototype/dopa-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/prototype/dopa-gray",
+          "Title": "ドパ OFF:svr",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.on",
+      "Name": "ドパ ON:cli",
+      "Icon": "imgs/prototype/dopa-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/prototype/dopa-color",
+          "Title": "ドパ ON",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.on-server",
+      "Name": "ドパ ON:svr",
+      "Icon": "imgs/prototype/dopa-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/prototype/dopa-color",
+          "Title": "ドパ ON:svr",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.toggle",
+      "Name": "ドパ 切り替え:cli",
+      "Icon": "imgs/prototype/dopa-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Name": "OFF",
+          "Title": "ドパ OFF",
+          "Image": "imgs/prototype/dopa-gray",
+          "TitleAlignment": "bottom"
+        },
+        {
+          "Name": "ON",
+          "Title": "ドパ ON",
+          "Image": "imgs/prototype/dopa-color",
+          "TitleAlignment": "bottom"
+        }
+      ],
+      "DisableAutomaticStates": true
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.toggle-server",
+      "Name": "ドパ 切り替え:svr",
+      "Icon": "imgs/prototype/dopa-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Name": "OFF",
+          "Title": "ドパ OFF:svr",
+          "Image": "imgs/prototype/dopa-gray",
+          "TitleAlignment": "bottom"
+        },
+        {
+          "Name": "ON",
+          "Title": "ドパ ON:svr",
+          "Image": "imgs/prototype/dopa-color",
+          "TitleAlignment": "bottom"
+        }
+      ],
+      "DisableAutomaticStates": true
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.paint-brush-toggle",
+      "Name": "ブラシ・消しゴム切り替え:cli",
+      "Icon": "imgs/prototype/brush-tool-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Image": "imgs/prototype/paint-switch-brush",
+          "Title": "ブラシ→消しゴム",
+          "TitleAlignment": "bottom"
+        },
+        {
+          "Image": "imgs/prototype/paint-switch-eraser",
+          "Title": "消しゴム→ブラシ",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.paint-brush-toggle-server",
+      "Name": "ブラシ・消しゴム切り替え:svr",
+      "Icon": "imgs/prototype/brush-tool-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Image": "imgs/prototype/paint-switch-brush",
+          "Title": "ブラシ→消しゴム",
+          "TitleAlignment": "bottom"
+        },
+        {
+          "Image": "imgs/prototype/paint-switch-eraser",
+          "Title": "消しゴム→ブラシ",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.paint-brush",
+      "Name": "ブラシ:cli",
+      "Icon": "imgs/prototype/brush-tool-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/prototype/brush-tool",
+          "Title": "ブラシ:cli",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.paint-brush-server",
+      "Name": "ブラシ:svr",
+      "Icon": "imgs/prototype/brush-tool-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/prototype/brush-tool",
+          "Title": "ブラシ:svr",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.brush-size",
+      "Name": "ブラシサイズ調整:cli",
+      "Icon": "imgs/prototype/brush-size-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/prototype/brush-size",
+          "Title": "ブラシサイズ",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.brush-size-server",
+      "Name": "ブラシサイズ調整:svr",
+      "Icon": "imgs/prototype/brush-size-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/prototype/brush-size",
+          "Title": "ブラシサイズ:svr",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.brush-size-shortcut",
+      "Name": "ブラシサイズ調整（キー指定）:key",
+      "Icon": "imgs/prototype/brush-size-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/prototype/brush-size",
+          "Title": "サイズ（キー）",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.brush-size-shortcut-server",
+      "Name": "ブラシサイズ調整（キー指定）:sk",
+      "Icon": "imgs/prototype/brush-size-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/prototype/brush-size",
+          "Title": "サイズ（キー）:sk",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.roulette",
+      "Name": "ルーレットを回す:cli",
+      "Icon": "imgs/prototype/roulette-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/prototype/roulette",
+          "Title": "ルーレット",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.roulette-server",
+      "Name": "ルーレットを回す:svr",
+      "Icon": "imgs/prototype/roulette-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/prototype/roulette",
+          "Title": "ルーレット:svr",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.cycle",
+      "Name": "レイアウトを巡回:cli",
+      "Icon": "imgs/prototype/cycle-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/prototype/cycle",
+          "Title": "レイアウト",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.cycle-server",
+      "Name": "レイアウトを巡回:svr",
+      "Icon": "imgs/prototype/cycle-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/prototype/cycle",
+          "Title": "レイアウト:svr",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.layout",
+      "Name": "レイアウトを切り替え:cli",
+      "Icon": "imgs/prototype/layout-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/prototype/layout",
+          "Title": "レイアウト",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.layout-server",
+      "Name": "レイアウトを切り替え:svr",
+      "Icon": "imgs/prototype/layout-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/prototype/layout",
+          "Title": "レイアウト:svr",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.tabs",
+      "Name": "開いているレイアウトを巡回:cli",
+      "Icon": "imgs/prototype/tabs-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/prototype/tabs",
+          "Title": "タブ巡回",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.tabs-server",
+      "Name": "開いているレイアウトを巡回:svr",
+      "Icon": "imgs/prototype/tabs-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/prototype/tabs",
+          "Title": "タブ巡回:svr",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.paint-eraser",
+      "Name": "消しゴム:cli",
+      "Icon": "imgs/prototype/erase-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/prototype/erase",
+          "Title": "消しゴム",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.paint-eraser-server",
+      "Name": "消しゴム:svr",
+      "Icon": "imgs/prototype/erase-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/prototype/erase",
+          "Title": "消しゴム:svr",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.brush-erase-toggle-cli",
+      "Name": "消去する:cli",
+      "Icon": "imgs/prototype/erase-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Image": "imgs/prototype/erase-gray",
+          "Title": "消去する:cli",
+          "TitleAlignment": "bottom"
+        },
+        {
+          "Image": "imgs/prototype/erase",
+          "Title": "消去する:cli",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.brush-erase-toggle-server",
+      "Name": "消去する:svr",
+      "Icon": "imgs/prototype/erase-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Image": "imgs/prototype/erase-gray",
+          "Title": "消去する:svr",
+          "TitleAlignment": "bottom"
+        },
+        {
+          "Image": "imgs/prototype/erase",
+          "Title": "消去する:svr",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.settings",
+      "Name": "設定を開く:cli",
+      "Icon": "imgs/prototype/settings-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/prototype/settings",
+          "Title": "設定",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.settings-server",
+      "Name": "設定を開く:svr",
+      "Icon": "imgs/prototype/settings-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/prototype/settings",
+          "Title": "設定:svr",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.selection-tool",
+      "Name": "選択ツール:cli",
+      "Icon": "imgs/prototype/layout-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/prototype/layout",
+          "Title": "選択ツール",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.selection-tool-server",
+      "Name": "選択ツール:svr",
+      "Icon": "imgs/prototype/layout-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/prototype/layout",
+          "Title": "選択ツール:svr",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.delete-active-layer",
+      "Name": "選択レイヤーを削除:cli",
+      "Icon": "imgs/prototype/delete-layer-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/prototype/delete-layer",
+          "Title": "レイヤー削除",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.delete-active-layer-server",
+      "Name": "選択レイヤーを削除:svr",
+      "Icon": "imgs/prototype/delete-layer-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/prototype/delete-layer",
+          "Title": "レイヤー削除:svr",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.erase",
+      "Name": "描画を消去:cli",
+      "Icon": "imgs/prototype/erase-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/prototype/erase",
+          "Title": "描画を消去",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.erase-server",
+      "Name": "描画を消去:svr",
+      "Icon": "imgs/prototype/erase-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/prototype/erase",
+          "Title": "描画を消去:svr",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.fill",
+      "Name": "描画色で塗りつぶし:cli",
+      "Icon": "imgs/prototype/fill-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/prototype/fill",
+          "Title": "描画色で\n塗りつぶし",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.fill-server",
+      "Name": "描画色で塗りつぶし:svr",
+      "Icon": "imgs/prototype/fill-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/prototype/fill",
+          "Title": "描画色で\n塗りつぶし:svr",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.color-swap",
+      "Name": "描画色と控えの色を入れ替え:cli",
+      "Icon": "imgs/prototype/color-swap-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/prototype/color-swap",
+          "Title": "描画色を\n入れ替え",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "local.dopamemo.dopapaint.color-swap-server",
+      "Name": "描画色と控えの色を入れ替え:svr",
+      "Icon": "imgs/prototype/color-swap-list",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "imgs/prototype/color-swap",
+          "Title": "描画色を\n入れ替え",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    }
+  ]
+}
