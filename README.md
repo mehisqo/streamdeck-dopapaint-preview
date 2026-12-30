@@ -10,7 +10,7 @@ DopaPaintには標準で、カスタム可能なキーボードショートカ�
 
 ## 試していること
 
-以下は [v0.18.8.0](releases/0.18.8/local.dopamemo.dopapaint.streamDeckPlugin) の内容です
+以下は [v0.18.8.0](https://github.com/mehisqo/streamdeck-dopapaint-preview/releases/tag/v0.18.8.0) の内容です
 
 | ボタン | 作った理由と動き |
 | --- | --- |
@@ -45,4 +45,4 @@ DopaPaintには標準で、カスタム可能なキーボードショートカ�
 ## ソースと試作パッケージ
 
 - [development/](development/) に、ソースコード、画像、ビルド用スクリプト、テストがあります。
-- [releases/](releases/) に、開発時のバージョンを引き継いだ試作パッケージがあります。現行のフォルダ名 `0.18.8` は、Stream Deckに表示される版 `0.18.8.0` に対応します。
+- 試作パッケージは、[v0.18.8.0 のリリースページ](https://github.com/mehisqo/streamdeck-dopapaint-preview/releases/tag/v0.18.8.0)の **Assets** からダウンロードできます。
